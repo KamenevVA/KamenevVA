@@ -1,29 +1,23 @@
 <p align="center">
-  <img src="./assets/instrument-panel-winter.svg" alt="Kvkv02: новогодняя приборная панель с гирляндой, снежинками и калибровочной кривой" width="100%">
+  <img src="./assets/workshop-winter.svg" alt="Мастерская Kvkv02: зимняя приборная панель с калибровочной кривой" width="100%">
 </p>
 
-<h1>Мастерская Kvkv02</h1>
+**Делаю инструменты для измерений и автоматизации.** В свободное время собираю игровые прототипы.
 
-Приборы, код и небольшие эксперименты. Мне нравится превращать рутину в понятные инструменты, а идеи — в прототипы, которые можно запустить и проверить.
+## Проекты
 
-### 01 / На стенде
+[<img src="./assets/boltrush-card.svg" alt="BoltRush, головоломка для Android на Unity и C#. Открыть репозиторий." width="100%">](https://github.com/KamenevVA/mobile-game)
 
-**[BoltRush](https://github.com/KamenevVA/mobile-game)** · головоломка для Android: винты, пластины и логика сборки. `C#` · `Unity`
+**[BoltRush](https://github.com/KamenevVA/mobile-game)** — головоломка для Android, в которой нужно разобрать конструкцию из пластин и винтов. Разрабатываем игру вдвоём на Unity.
 
-### 02 / Что интересно
+## Инструменты
 
-`Автоматизация измерений` · `Утилиты для Windows` · `Игровые прототипы`
-
-### 03 / Стек
-
-<p align="center">
+<p>
   <img src="./assets/toolchain.svg" alt="C# и .NET, Python, TypeScript, React, Docker, PostgreSQL" width="100%">
 </p>
 
-### 04 / Сигнал
+## Активность на GitHub
 
-<p align="center">
-  <img src="./assets/public-signal.svg" alt="Анимированный сигнал над сеткой публичных вкладов на GitHub" width="100%">
+<p>
+  <img src="./assets/github-activity.svg" alt="Календарь публичных вкладов на GitHub с плавным бирюзовым импульсом" width="100%">
 </p>
-
-<sub>Снимок публичной активности на 7 декабря 2026 года. Анимация останавливается после трёх проходов.</sub>
