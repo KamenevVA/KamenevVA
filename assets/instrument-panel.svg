@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="334" viewBox="0 0 1000 334" role="img" aria-labelledby="title desc">
+<title id="title">Kvkv02 / Instrument Panel</title><desc id="desc">Graphite instrument panel with an amber calibration curve, a cyan grid and the words Code, Tools, Experiments.</desc>
+<defs>
+ <linearGradient id="body" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#172336"/><stop offset="1" stop-color="#0b1019"/></linearGradient>
+ <linearGradient id="trace"><stop stop-color="#61d6d3"/><stop offset="1" stop-color="#febd69"/></linearGradient>
+ <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#50c5c6" stop-opacity=".2"/><stop offset="1" stop-color="#50c5c6" stop-opacity="0"/></linearGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#30455b" stroke-width="1"/></pattern>
+</defs>
+<rect x="1" y="1" width="998" height="332" rx="26" fill="url(#body)" stroke="#334359" stroke-width="2"/>
+<rect x="15" y="15" width="970" height="304" rx="17" fill="none" stroke="#2a3a4d"/>
+<g fill="#405367"><circle cx="27" cy="27" r="3"/><circle cx="973" cy="27" r="3"/><circle cx="27" cy="307" r="3"/><circle cx="973" cy="307" r="3"/></g>
+<path d="M54 76h892M54 270h892" stroke="#3b4e62"/>
+<g font-family="Consolas, Menlo, monospace" font-size="16" letter-spacing="3">
+ <circle cx="61" cy="52" r="5" fill="#68ded6"/><text x="79" y="58" fill="#94e9e3">INSTRUMENT PANEL</text>
+ <text x="946" y="58" text-anchor="end" fill="#aebed0">GITHUB / OVERVIEW</text>
+ <text x="55" y="301" fill="#9fb4ca">01 / BENCH</text><text x="946" y="301" text-anchor="end" fill="#fdc178">@KamenevVA</text>
+</g>
+<text x="51" y="185" fill="#f3f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="91" font-weight="750" letter-spacing="-5">Kvkv02</text>
+<text x="57" y="225" fill="#b5c8dc" font-family="Consolas, Menlo, monospace" font-size="20" letter-spacing="3">CODE / TOOLS / EXPERIMENTS</text>
+<g transform="translate(560 94)">
+ <rect width="386" height="158" rx="11" fill="#0b1725" stroke="#39546d"/>
+ <rect x="15" y="15" width="356" height="128" fill="url(#grid)"/>
+ <path d="M24 128H366M33 138V19" fill="none" stroke="#516981"/>
+ <path d="M33 122C74 122 95 112 121 101S159 78 196 78S244 41 282 41S333 33 356 21V128H33Z" fill="url(#fill)"/>
+ <path d="M33 122C74 122 95 112 121 101S159 78 196 78S244 41 282 41S333 33 356 21" fill="none" stroke="url(#trace)" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M244 19v109M33 57h333" fill="none" stroke="#d8a76a" stroke-dasharray="3 7" opacity=".65"/>
+ <circle cx="244" cy="57" r="10" stroke="#f8b96c" fill="#102231" stroke-width="2"/><circle cx="244" cy="57" r="3.5" fill="#f8b96c"/>
+</g>
+</svg>
