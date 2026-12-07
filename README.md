@@ -1,16 +1,21 @@
-## Hi there 👋
+<p align="center">
+  <img src="./assets/instrument-panel.svg" alt="Kvkv02: инженерная панель с калибровочной кривой" width="100%">
+</p>
 
-<!--
-**KamenevVA/KamenevVA** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<h1>Мастерская Kvkv02</h1>
 
-Here are some ideas to get you started:
+Приборы, код и небольшие эксперименты. Мне нравится превращать рутину в понятные инструменты, а идеи — в прототипы, которые можно запустить и проверить.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### 01 / На стенде
+
+**[BoltRush](https://github.com/KamenevVA/mobile-game)** · головоломка для Android: винты, пластины и логика сборки. `C#` · `Unity`
+
+**[CreativeWork](https://github.com/KamenevVA/CreativeWork-Pt.1)** · эксперименты на C++ в двух частях. [Часть 2 →](https://github.com/KamenevVA/CreativeWork-Pt.2)
+
+**[Labs_PSTU](https://github.com/KamenevVA/Labs_PSTU)** · архив лабораторных работ на C++.
+
+### 02 / Что интересно
+
+`Автоматизация измерений` · `Утилиты для Windows` · `Игровые прототипы`
+
+[Все публичные репозитории →](https://github.com/KamenevVA?tab=repositories)
