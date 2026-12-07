@@ -10,12 +10,6 @@
 
 **[BoltRush](https://github.com/KamenevVA/mobile-game)** · головоломка для Android: винты, пластины и логика сборки. `C#` · `Unity`
 
-**[CreativeWork](https://github.com/KamenevVA/CreativeWork-Pt.1)** · эксперименты на C++ в двух частях. [Часть 2 →](https://github.com/KamenevVA/CreativeWork-Pt.2)
-
-**[Labs_PSTU](https://github.com/KamenevVA/Labs_PSTU)** · архив лабораторных работ на C++.
-
 ### 02 / Что интересно
 
 `Автоматизация измерений` · `Утилиты для Windows` · `Игровые прототипы`
-
-[Все публичные репозитории →](https://github.com/KamenevVA?tab=repositories)
