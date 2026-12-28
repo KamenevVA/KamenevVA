@@ -19,5 +19,5 @@
 ## Активность на GitHub
 
 <p>
-  <img src="./assets/github-activity.svg" alt="Календарь публичных вкладов на GitHub с плавным бирюзовым импульсом" width="100%">
+  <img src="./assets/github-activity.svg" alt="Календарь активности GitHub с плавным бирюзовым импульсом" width="100%">
 </p>
