@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="236" viewBox="0 0 1000 236" role="img" aria-labelledby="t d">
-<title id="t">Публичная активность GitHub</title><desc id="d">Бирюзовый сигнал проходит над сеткой публичных вкладов. Яркость ячеек отражает интенсивность вклада. Анимация останавливается после трёх проходов.</desc>
+<title id="t">Активность GitHub</title><desc id="d">Бирюзовый сигнал проходит над сеткой вкладов GitHub, включая анонимные приватные итоги, если они доступны. Яркость ячеек отражает интенсивность вклада. Анимация останавливается после трёх проходов.</desc>
 <style>
 .pulse{animation:sweep 6s linear 3;opacity:0}
 @keyframes sweep{0%{transform:translateX(0px);opacity:0}7%{opacity:1}93%{opacity:1}100%{transform:translateX(869px);opacity:0}}
@@ -8,7 +8,7 @@
 <rect x="1" y="1" width="998" height="234" rx="17" fill="#101b29" stroke="#344b60" stroke-width="2"/>
 <path d="M53 62H947M53 193H947" stroke="#31465b"/>
 <g font-family="Consolas, Menlo, monospace" fill="#b9cddd" font-size="17">
- <text x="55" y="38" fill="#98e9e3" letter-spacing="2">ПУБЛИЧНЫЕ ВКЛАДЫ</text>
+ <text x="55" y="38" fill="#98e9e3" letter-spacing="2">ВКЛАДЫ (ВКЛ. ПРИВАТНЫЕ)</text>
  <text x="946" y="38" text-anchor="end">СНИМОК НА 28.12.2026</text>
 </g>
 <path d="M60 75H946" stroke="#3b6170" stroke-dasharray="3 7"/>
@@ -346,11 +346,11 @@
 <rect x="846.55" y="101" width="12" height="11" rx="2" fill="#1c2b3b"/>
 <rect x="846.55" y="115" width="12" height="11" rx="2" fill="#1c2b3b"/>
 <rect x="846.55" y="129" width="12" height="11" rx="2" fill="#1c2b3b"/>
-<rect x="846.55" y="143" width="12" height="11" rx="2" fill="#1c2b3b"/>
+<rect x="846.55" y="143" width="12" height="11" rx="2" fill="#8de9d7"/>
 <rect x="846.55" y="157" width="12" height="11" rx="2" fill="#1c2b3b"/>
-<rect x="846.55" y="171" width="12" height="11" rx="2" fill="#1c2b3b"/>
-<rect x="863.2" y="87" width="12" height="11" rx="2" fill="#1c2b3b"/>
-<rect x="863.2" y="101" width="12" height="11" rx="2" fill="#1c2b3b"/>
+<rect x="846.55" y="171" width="12" height="11" rx="2" fill="#8de9d7"/>
+<rect x="863.2" y="87" width="12" height="11" rx="2" fill="#8de9d7"/>
+<rect x="863.2" y="101" width="12" height="11" rx="2" fill="#43b7a5"/>
 <rect x="863.2" y="115" width="12" height="11" rx="2" fill="#1c2b3b"/>
 <rect x="863.2" y="129" width="12" height="11" rx="2" fill="#1c2b3b"/>
 <rect x="863.2" y="143" width="12" height="11" rx="2" fill="#1c2b3b"/>
@@ -361,7 +361,7 @@
 <rect x="879.85" y="115" width="12" height="11" rx="2" fill="#1c2b3b"/>
 <rect x="879.85" y="129" width="12" height="11" rx="2" fill="#1c2b3b"/>
 <rect x="879.85" y="143" width="12" height="11" rx="2" fill="#1c2b3b"/>
-<rect x="879.85" y="157" width="12" height="11" rx="2" fill="#1c2b3b"/>
+<rect x="879.85" y="157" width="12" height="11" rx="2" fill="#8de9d7"/>
 <rect x="879.85" y="171" width="12" height="11" rx="2" fill="#1c2b3b"/>
 <rect x="896.5" y="87" width="12" height="11" rx="2" fill="#1c2b3b"/>
 <rect x="896.5" y="101" width="12" height="11" rx="2" fill="#1c2b3b"/>
