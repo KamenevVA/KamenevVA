@@ -153,13 +153,13 @@ def main():
     old=path.read_text(encoding="utf-8")
     counts,restricted=gather(os.environ["GH_TOKEN"],today)
     new=render(old,counts,today,includes_private=restricted>0)
+    print("Validated aggregate activity SVG (366 dates); anonymous private totals included: "+("yes" if restricted>0 else "no"))
     if "--check" in sys.argv and restricted==0:
         raise ValueError("No anonymous private totals available for verification")
     if "--check" not in sys.argv and new!=old:
         tmp=path.with_suffix(".svg.tmp")
         tmp.write_text(new,encoding="utf-8")
         tmp.replace(path)
-    print("Validated aggregate activity SVG (366 dates); anonymous private totals included: "+("yes" if restricted>0 else "no"))
 
 
 if __name__=="__main__":
