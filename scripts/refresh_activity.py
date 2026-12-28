@@ -1,4 +1,4 @@
-"""Refresh the rolling year of explicitly public GitHub contributions."""
+"""Refresh the rolling GitHub activity calendar, including anonymous private totals."""
 from datetime import date, datetime, timedelta, timezone
 from collections import Counter
 import json
@@ -10,35 +10,15 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 LOGIN = "KamenevVA"
-LIMIT = 25
-# Explicitly grouped contributions. Never read aggregate contributionCalendar:
-# anonymized private contributions can appear there even for a public viewer.
-GROUPS = (
-    "commitContributionsByRepository", "issueContributionsByRepository",
-    "pullRequestContributionsByRepository", "pullRequestReviewContributionsByRepository",
-)
+# Request only the official aggregate calendar and anonymous restricted total.
+# Never ask GitHub for repository names, commits, organizations or private details.
 QUERY = """
 query($login:String!, $from:DateTime!, $to:DateTime!) {
  user(login:$login) { login contributionsCollection(from:$from,to:$to) {
-  commitContributionsByRepository(maxRepositories:25) {
-   repository { visibility }
-   contributions(first:100) { pageInfo { hasNextPage } nodes { occurredAt isRestricted commitCount } }
-  }
-  issueContributionsByRepository(maxRepositories:25) {
-   repository { visibility }
-   contributions(first:100) { pageInfo { hasNextPage } nodes { occurredAt isRestricted } }
-  }
-  pullRequestContributionsByRepository(maxRepositories:25) {
-   repository { visibility }
-   contributions(first:100) { pageInfo { hasNextPage } nodes { occurredAt isRestricted } }
-  }
-  pullRequestReviewContributionsByRepository(maxRepositories:25) {
-   repository { visibility }
-   contributions(first:100) { pageInfo { hasNextPage } nodes { occurredAt isRestricted } }
-  }
-  repositoryContributions(first:100) {
-   pageInfo { hasNextPage }
-   nodes { occurredAt isRestricted repository { visibility } }
+  restrictedContributionsCount
+  contributionCalendar {
+   totalContributions
+   weeks { contributionDays { date contributionCount } }
   }
  }}
 }
@@ -75,65 +55,52 @@ def query_period(token, start, end):
         raise RuntimeError("GitHub contribution query failed; previous SVG preserved") from None
 
 
-def nodes(connection):
-    if connection["pageInfo"]["hasNextPage"] is not False:
-        raise ValueError("truncated contributions; previous SVG preserved")
-    return connection["nodes"]
-
-
-def public(repo):
-    return repo is not None and repo.get("visibility") == "PUBLIC"
-
-
-def add(result, item, start, end, commit=False):
-    if item.get("isRestricted") is not False:
-        return
-    stamp = datetime.fromisoformat(item["occurredAt"].replace("Z","+00:00"))
-    if stamp.tzinfo is None:
-        raise ValueError("missing timezone")
-    day = stamp.astimezone(timezone.utc).date()
-    if not start <= day <= end:
-        raise ValueError("contribution outside query window")
-    amount = item["commitCount"] if commit else 1
-    if type(amount) is not int or amount < 0:
-        raise ValueError("invalid contribution count")
-    result[day] += amount
-
-
 def extract(collection, start, end):
-    """Return counts only for explicit PUBLIC repository records."""
+    """Validate a complete window of counts from the official aggregate calendar."""
+    calendar = collection["contributionCalendar"]
+    restricted = collection["restrictedContributionsCount"]
+    total = calendar["totalContributions"]
+    if any(type(n) is not int or n < 0 for n in (restricted,total)) or restricted > total:
+        raise ValueError("invalid totals")
     result = Counter()
-    for key in GROUPS:
-        groups = collection[key]
-        if len(groups) >= LIMIT:
-            raise ValueError("repository limit reached; previous SVG preserved")
-        for group in groups:
-            if not public(group.get("repository")):
+    seen = set()
+    for week in calendar["weeks"]:
+        for item in week["contributionDays"]:
+            day = date.fromisoformat(item["date"])
+            if not start <= day <= end:
                 continue
-            for item in nodes(group["contributions"]):
-                add(result, item, start, end, commit=key==GROUPS[0])
-    for item in nodes(collection["repositoryContributions"]):
-        if public(item.get("repository")):
-            add(result, item, start, end)
-    return result
+            if day in seen:
+                raise ValueError("duplicate date")
+            seen.add(day)
+            n = item["contributionCount"]
+            if type(n) is not int or n < 0:
+                raise ValueError("invalid daily count")
+            result[day] = n
+    expected = {start+timedelta(days=i) for i in range((end-start).days+1)}
+    if seen != expected or sum(result.values()) != total:
+        raise ValueError("incomplete or inconsistent calendar")
+    return result,restricted
 
 
 def gather(token, today, fetch=query_period):
     start = today - timedelta(days=365)
     result = Counter()
-    # Bounded disjoint 31-day periods prevent daily commit lists truncating.
+    total_restricted = 0
+    # Bounded disjoint 31-day periods prevent range truncation.
     while start <= today:
         end = min(start + timedelta(days=30), today)
-        result.update(extract(fetch(token,start,end),start,end))
+        counts, restricted = extract(fetch(token,start,end),start,end)
+        result.update(counts)
+        total_restricted += restricted
         start = end + timedelta(days=1)
-    return result
+    return result,total_restricted
 
 
 def fmt(number):
     return f"{number:.2f}".rstrip("0").rstrip(".")
 
 
-def render(template, counts, today):
+def render(template, counts, today, includes_private=False):
     start = today - timedelta(days=365)
     original = list(GRID.finditer(template))
     if not original:
@@ -168,6 +135,12 @@ def render(template, counts, today):
     output,n=AXIS_LABEL.subn(axis,output)
     if n!=5:
         raise ValueError("missing axis labels")
+    # Replace labels, not the artwork; do not identify any private repository.
+    output=output.replace('<title id="t">Публичная активность GitHub</title>', '<title id="t">Активность GitHub</title>')
+    output=output.replace('над сеткой публичных вкладов.', 'над сеткой вкладов GitHub, включая анонимные приватные итоги, если они доступны.')
+    output,n=re.subn(r'ПУБЛИЧНЫЕ ВКЛАДЫ|ВКЛАДЫ \(ВКЛ\. ПРИВАТНЫЕ\)|ВКЛАДЫ GITHUB', 'ВКЛАДЫ (ВКЛ. ПРИВАТНЫЕ)' if includes_private else 'ВКЛАДЫ GITHUB', output)
+    if n!=1:
+        raise ValueError("missing contribution label")
     ET.fromstring(output)
     if len(GRID.findall(output))!=366:
         raise ValueError("incorrect number of dates")
@@ -178,12 +151,15 @@ def main():
     today=datetime.now(timezone.utc).date()
     path=Path("assets/github-activity.svg")
     old=path.read_text(encoding="utf-8")
-    new=render(old,gather(os.environ["GH_TOKEN"],today),today)
+    counts,restricted=gather(os.environ["GH_TOKEN"],today)
+    new=render(old,counts,today,includes_private=restricted>0)
+    print("Validated aggregate activity SVG (366 dates); anonymous private totals included: "+("yes" if restricted>0 else "no"))
+    if "--check" in sys.argv and restricted==0:
+        raise ValueError("No anonymous private totals available for verification")
     if "--check" not in sys.argv and new!=old:
         tmp=path.with_suffix(".svg.tmp")
         tmp.write_text(new,encoding="utf-8")
         tmp.replace(path)
-    print("Validated rolling-year public contribution SVG (366 dates).")
 
 
 if __name__=="__main__":

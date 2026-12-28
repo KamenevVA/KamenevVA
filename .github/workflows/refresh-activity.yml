@@ -1,11 +1,11 @@
-name: Refresh public contribution panel
+name: Refresh contribution panel
 on:
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
   push:
     branches:
-      - profile/activity-refresh
+      - profile/activity-aggregate
     paths:
       - .github/workflows/refresh-activity.yml
       - scripts/refresh_activity.py
@@ -48,5 +48,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: refresh public contribution panel'
+          git commit -m 'chore: refresh contribution panel'
           git push origin HEAD:main
